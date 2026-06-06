@@ -8,11 +8,11 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"github.com/spf13/cobra"
-	"io"
 	"github.com/jez500/mealie-cli/internal/client"
 	"github.com/jez500/mealie-cli/internal/cliutil"
 	"github.com/jez500/mealie-cli/internal/store"
+	"github.com/spf13/cobra"
+	"io"
 	"net/url"
 	"os"
 	"regexp"
@@ -760,8 +760,6 @@ func resourceSupportsPagination(resource string) bool {
 		return true
 	case "recipes":
 		return true
-	case "recipes-suggestions":
-		return true
 	case "recipes-timeline-events":
 		return true
 	case "units":
@@ -1306,14 +1304,12 @@ func defaultSyncResources() []string {
 		"households-shopping-items",
 		"households-shopping-lists",
 		"households-webhooks",
-		"mealie-auth",
 		"organizers",
 		"organizers-categories",
 		"organizers-categories-empty",
 		"organizers-tools",
 		"recipes",
 		"recipes-bulk-actions-export",
-		"recipes-suggestions",
 		"recipes-timeline-events",
 		"shared",
 		"units",
@@ -1349,14 +1345,12 @@ func knownSyncResourceNames() []string {
 		"households-shopping-items",
 		"households-shopping-lists",
 		"households-webhooks",
-		"mealie-auth",
 		"organizers",
 		"organizers-categories",
 		"organizers-categories-empty",
 		"organizers-tools",
 		"recipes",
 		"recipes-bulk-actions-export",
-		"recipes-suggestions",
 		"recipes-timeline-events",
 		"shared",
 		"units",
@@ -1393,14 +1387,12 @@ func syncResourcePath(resource string) (string, error) {
 		"households-shopping-items":       "/api/households/shopping/items",
 		"households-shopping-lists":       "/api/households/shopping/lists",
 		"households-webhooks":             "/api/households/webhooks",
-		"mealie-auth":                     "/api/auth/oauth/callback",
 		"organizers":                      "/api/organizers/tags",
 		"organizers-categories":           "/api/organizers/categories",
 		"organizers-categories-empty":     "/api/organizers/categories/empty",
 		"organizers-tools":                "/api/organizers/tools",
 		"recipes":                         "/api/recipes",
 		"recipes-bulk-actions-export":     "/api/recipes/bulk-actions/export",
-		"recipes-suggestions":             "/api/recipes/suggestions",
 		"recipes-timeline-events":         "/api/recipes/timeline/events",
 		"shared":                          "/api/shared/recipes",
 		"units":                           "/api/units",
