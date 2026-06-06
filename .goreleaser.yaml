@@ -1,0 +1,49 @@
+version: 2
+project_name: mealie
+changelog:
+  disable: true
+builds:
+  - id: mealie
+    main: ./cmd/mealie
+    binary: mealie
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w -X github.com/jez500/mealie-cli/internal/cli.version={{ .Version }}
+    targets:
+      - darwin_amd64
+      - darwin_arm64
+      - linux_amd64
+      - linux_arm64
+      - windows_amd64
+      - windows_arm64
+  - id: mealie-mcp
+    main: ./cmd/mealie-mcp
+    binary: mealie-mcp
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w
+    targets:
+      - darwin_amd64
+      - darwin_arm64
+      - linux_amd64
+      - linux_arm64
+      - windows_amd64
+      - windows_arm64
+archives:
+  - formats: [tar.gz]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+checksum:
+  name_template: checksums.txt
+release:
+  github:
+    owner: jez500
+    name: mealie-cli
+# A Homebrew tap can be re-enabled by adding a `brews:` block here once a
+# jez500/homebrew-tap repo and a cross-repo PAT (HOMEBREW_TAP_GITHUB_TOKEN)
+# exist. Left out of v1 so `goreleaser release` is self-contained and never
+# needs a token beyond the workflow's GITHUB_TOKEN.
